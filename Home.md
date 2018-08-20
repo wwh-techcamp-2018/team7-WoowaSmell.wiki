@@ -1,1 +1,1 @@
-Welcome to the team7-WoowaSmell wiki!
+[배짱이 생활 위키 페이지](https://github.com/wwh-techcamp-2018/team7-WoowaSmell/wiki/Baezzangee-Life-Wiki)
