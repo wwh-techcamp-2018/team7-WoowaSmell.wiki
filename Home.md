@@ -1,1 +1,4 @@
-[배짱이 생활 위키 페이지](https://github.com/wwh-techcamp-2018/team7-WoowaSmell/wiki/Baezzangee-Life-Wiki)
+# 배짱이 생활 - 배달의 민족 소셜 네트워크
+
+### 서비스 소개
+배달의 민족 사용자를 위한 타임라인, 채팅, 옷장 기능이 있는 소셜 네트워크 서비스
