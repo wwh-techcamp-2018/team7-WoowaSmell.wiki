@@ -5,7 +5,7 @@ http://travis-ci.org/ 에서 로그인 한 후 해당하는 Repository를 Active
 
 ** .travis.yml 파일 생성
 프로젝트 내부에 .travis.yml 파일을 생성한다.
-'''
+```
 language: java
 jdk:
   - oraclejdk8
@@ -61,16 +61,16 @@ deploy:
     on:
       repo: wwh-techcamp-2018/team7-WoowaSmell
       branch: master
-'''
+```
 ** AWS Code Deploy 연동
 
 AWS IAM에서 사용자를 추가한다.
-정책 추가
+* 정책 추가
 - AmazonS3FullAccess
 - AWSCodeDeployFullAccess
 
 ** IAM Role 추가
-AWS IAM에서 Role을 생성한다.
+* AWS IAM에서 Role을 생성한다.
 EC2 - AmazonEC2RoleforAWSCodeDeploy
 CodeDeploy - AWSCodeDeployRole
 
@@ -80,6 +80,7 @@ EC2 인스턴스 설정 - IAM 역할 연결/바꾸기 - EC2CodeDeployRole 선택
 그래서 하나의 IAM에 AmazonEC2RoleforAWSCodeDeploy과 AmazonS3FullAccess를 정책연결에 같이 추가하고 IAM 역할을 지정하면 된다.
 
 ** EC2에 CodeDeploy Agent 설치
+```
 sudo yum -y update
 sudo yum install -y aws-cli
 
@@ -103,7 +104,7 @@ sudo vim /etc/init.d/codedeploy-startup.sh
 
 echo 'Starting codedeploy-agent'
 sudo service codedeploy-agent start
-
+```
 ** travis 환경변수 설정
 http://travis-ci.org/에 들어가서 해당 repository의 setting에 들어가서 환경변수를 추가할 수 있다.
 AWS_ACCESS_KEY, AWS_SECRET_KEY
@@ -117,6 +118,7 @@ AWS_ACCESS_KEY, AWS_SECRET_KEY
 
 ** AWS CodeDeploy의 설정(appspec.yml)
 프로젝트 내부에 appspec.yml를 생성한다.
+```
 version: 0.0
 os: linux
 files:
@@ -127,9 +129,10 @@ hooks:
   AfterInstall:
     - location: execute-deploy.sh
       timeout: 180
-
+```
 ** CodeDeploy 스크립트 생성
 EC2에 CodeDeploy 파일을 생성한다.
+```
 vi /home/ec2-user/app/travis/deploy.sh
 
 #!/bin/bash
@@ -161,10 +164,12 @@ JAR_NAME=$(ls $REPOSITORY/jar/ |grep 'bazzangee' | tail -n 1)
 echo "> JAR Name: $JAR_NAME"
 
 nohup java -jar -Dspring.profiles.active=dev $REPOSITORY/jar/$JAR_NAME &\
-
+```
 -Dspring.profiles.active를 통하여 어떤 spring.profile로 실행할지 설정할 수 있다.
 
 ** execute-deploy.sh 생성
 프로젝트 내부에 배포 스크립트를 실행하는 execute-deploy.sh를 생성한다.
+```
 #!/bin/bash
 /home/ec2-user/app/travis/deploy.sh > /dev/null 2> /dev/null < /dev/null &
+```
