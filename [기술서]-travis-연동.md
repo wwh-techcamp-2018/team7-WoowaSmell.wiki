@@ -1,6 +1,6 @@
 # travis 연동을 통해 배포 자동화에 대한 기술서입니다.
 
-* travis active
+### travis active
 http://travis-ci.org/ 에서 로그인 한 후 해당하는 Repository를 Active 한다.
 
 **.travis.yml 파일 생성
