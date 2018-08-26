@@ -36,26 +36,26 @@ notifications:
 
 deploy:
   - provider: s3
-    access_key_id: $AWS_ACCESS_KEY # Travis repo settings에 설정된 값
-    secret_access_key: $AWS_SECRET_KEY # Travis repo settings에 설정된 값
-    bucket: baezzangee # 6-3-3에서 생성한 S3 버킷
+    access_key_id: $AWS_ACCESS_KEY 
+    secret_access_key: $AWS_SECRET_KEY
+    bucket: baezzangee 
     region: ap-northeast-2
     skip_cleanup: true
     acl: public_read
-    local_dir: deploy # before_deploy에서 생성한 디렉토리
+    local_dir: deploy
     wait-until-deployed: true
     on:
       repo: wwh-techcamp-2018/team7-WoowaSmell #Github 주소
       branch: master
 
   - provider: codedeploy
-    access_key_id: $AWS_ACCESS_KEY # Travis repo settings에 설정된 값
-    secret_access_key: $AWS_SECRET_KEY # Travis repo settings에 설정된 값
-    bucket: baezzangee # S3 버킷
-    key: baezzangee.zip # 빌드 파일을 압축해서 전달
+    access_key_id: $AWS_ACCESS_KEY 
+    secret_access_key: $AWS_SECRET_KEY 
+    bucket: baezzangee 
+    key: baezzangee.zip 
     bundle_type: zip
-    application: BaezzangeeLife-Service # 웹 콘솔에서 등록한 CodeDeploy 어플리케이션
-    deployment_group: BaezzangeeLife-Service-group # 웹 콘솔에서 등록한 CodeDeploy 배포 그룹
+    application: BaezzangeeLife-Service 
+    deployment_group: BaezzangeeLife-Service-group 
     region: ap-northeast-2
     wait-until-deployed: true
     on:
