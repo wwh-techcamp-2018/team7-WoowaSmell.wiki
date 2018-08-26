@@ -74,9 +74,9 @@ AWS IAM에서 Role을 생성한다.
 * CodeDeploy - AWSCodeDeployRole
 
 ### EC2에 Code Deploy Role 추가
-EC2 인스턴스 설정 - IAM 역할 연결/바꾸기 - EC2CodeDeployRole 선택
-그런데 문제가 있다. 만약 S3와 EC2를 연결했다면, EC2의 IAM역할에 이미 S3 AmazonS3FullAccess에 대한 역할이 있을 것이다. 아직 연결을 안했다면 겹칠 것이다. 
-그래서 하나의 IAM에 AmazonEC2RoleforAWSCodeDeploy과 AmazonS3FullAccess를 정책연결에 같이 추가하고 IAM 역할을 지정하면 된다.
+- EC2 인스턴스 설정 - IAM 역할 연결/바꾸기 - EC2CodeDeployRole 선택
+- 그런데 문제가 있다. 만약 S3와 EC2를 연결했다면, EC2의 IAM역할에 이미 S3 AmazonS3FullAccess에 대한 역할이 있을 것이다. 아직 연결을 안했다면 겹칠 것이다. 
+- 그래서 하나의 IAM에 AmazonEC2RoleforAWSCodeDeploy과 AmazonS3FullAccess를 정책연결에 같이 추가하고 IAM 역할을 지정하면 된다.
 
 ### EC2에 CodeDeploy Agent 설치
 ```
