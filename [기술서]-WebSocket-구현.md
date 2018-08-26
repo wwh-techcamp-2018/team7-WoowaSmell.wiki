@@ -8,7 +8,36 @@ compile("org.webjars:sockjs-client:1.1.2")
 compile("org.webjars:stomp-websocket:2.3.3")
 ```
 
-**2. WebSocketConfig 파일 생성**
+**2. ChatRoomName enum 생성**
+```java
+@Slf4j
+@Getter
+public enum ChatRoomName {
+    GENERAL("/smell-general"),
+    CHICKEN("/smell-chicken"),
+    PIZZA("/smell-pizza"),
+    WESTERN_FOOD("/smell-western-food"),
+    KOREAN_FOOD("/smell-korean-food"),
+    CHINESE_FOOD("/smell-chinese-food"),
+    JAPANESE_FOOD("/smell-japanese-food"),
+    SNACK_BAR("/smell-snack-bar"),
+    HAMBURGER("/smell-hamburger");
+
+    private String roomName;
+
+    ChatRoomName(String name) {
+        this.roomName = name;
+    }
+
+    public static boolean isValidChatRoomName(String value) {
+        return Arrays.stream(ChatRoomName.values())
+                .anyMatch((chatRoomName) -> chatRoomName.name()
+                .equals(value));
+    }
+}
+```
+
+**3. WebSocketConfig 파일 생성**
 ```java
 @Configuration
 @EnableWebSocketMessageBroker
@@ -21,12 +50,20 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("room1").getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(GENERAL.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(CHICKEN.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(PIZZA.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(WESTERN_FOOD.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(KOREAN_FOOD.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(CHINESE_FOOD.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(JAPANESE_FOOD.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(SNACK_BAR.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
+        registry.addEndpoint(HAMBURGER.getRoomName()).addInterceptors(new HttpHandshakeInterceptor()).withSockJS();
     }
 }
 ```
 
-**3. Interceptor 클래스 생성**
+**4. Interceptor 클래스 생성**
 ```java
 public class HttpHandshakeInterceptor implements HandshakeInterceptor {
 
@@ -48,7 +85,7 @@ public class HttpHandshakeInterceptor implements HandshakeInterceptor {
 }
 ```
 
-**4. Message Controller 클래스 생성**
+**5. Message Controller 클래스 생성**
 ```java
 @Slf4j
 @Controller
