@@ -65,13 +65,17 @@ deploy:
 ### AWS Code Deploy 연동
 AWS IAM에서 사용자를 추가한다.
 * 정책 추가
+```
 - AmazonS3FullAccess
 - AWSCodeDeployFullAccess
+```
 
 ### IAM Role 추가
 AWS IAM에서 Role을 생성한다.
+```
 - EC2 - AmazonEC2RoleforAWSCodeDeploy
 - CodeDeploy - AWSCodeDeployRole
+```
 
 ### EC2에 Code Deploy Role 추가
 - EC2 인스턴스 설정 - IAM 역할 연결/바꾸기 - EC2CodeDeployRole 선택
@@ -110,11 +114,12 @@ http://travis-ci.org/에 들어가서 해당 repository의 setting에 들어가�
 
 ### AWS CodeDeploy 애플리케이션 생성
 애플리케이션 생성
+```
 - 배포 유형: 현재 위치 배포
 - 환경 구성: Amazon EC2 인스턴스 Name-Value 선택
 - 배포 구성: CodeDeployDefault.OneAtATime 선택
 - 서비스 역할 ARN: CodeDeployRole 선택
-
+```
 ### AWS CodeDeploy의 설정(appspec.yml)
 프로젝트 내부에 appspec.yml를 생성한다.
 ```
