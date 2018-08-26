@@ -78,7 +78,45 @@ public class ChatController {
 ```
 
 ## 프론트엔드 코드
+1. Gradle 로 추가한 라이브러리 스크립트 추가
 ```html
 <script src="/webjars/sockjs-client/sockjs.min.js"></script>
 <script src="/webjars/stomp-websocket/stomp.min.js"></script>
+```
+2. SocketManager 추가
+```javascript
+export class SocketManager {
+    constructor() {
+        this.socket = null;
+        this.stompClient = null;
+    }
+
+    createSocket(socketName) {
+        if (this.socket != null) this.disconnect();
+        this.socket = new SockJS(socketName);
+    }
+
+    connect(callback) {
+        this.stompClient = Stomp.over(this.socket);
+        this.stompClient.connect({}, callback);
+    }
+
+    subscribe(url, callback) {
+        this.stompClient.subscribe(url, callback);
+    }
+
+    sendMessage(url, contentType, dataObject) {
+        if(this.stompClient == null) return;
+        this.stompClient.send(url, contentType, JSON.stringify(dataObject));
+    }
+
+    disconnect(preFunction, callback) {
+        if(preFunction != null) preFunction();
+        if (this.stompClient != null) {
+            this.stompClient.disconnect();
+            this.socket = null;
+        }
+        if(callback != null) callback();
+    }
+}
 ```
