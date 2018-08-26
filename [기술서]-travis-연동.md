@@ -68,7 +68,7 @@ AWS IAM에서 사용자를 추가한다.
 - AmazonS3FullAccess
 - AWSCodeDeployFullAccess
 
-**IAM Role 추가
+### IAM Role 추가
 AWS IAM에서 Role을 생성한다.
 - EC2 - AmazonEC2RoleforAWSCodeDeploy
 - CodeDeploy - AWSCodeDeployRole
