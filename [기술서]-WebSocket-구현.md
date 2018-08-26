@@ -50,29 +50,46 @@ public class HttpHandshakeInterceptor implements HandshakeInterceptor {
 
 **4. Message Controller 클래스 생성**
 ```java
+@Slf4j
 @Controller
 public class ChatController {
 
+    @Autowired
+    private ChatMessageService chatMessageService;
+
     @MessageMapping("info")
     @SendToUser("/queue/info")
-    public String info(String message, SimpMessageHeaderAccessor messageHeaderAccessor) {
-        User talker = messageHeaderAccessor.getSessionAttributes().get(SESSION).get(USER_SESSION_KEY); 
-        return message;
+    public InitialChatInfoResponseDto info(InitialChatInfoRequestDto initialChatInfoRequestDto,
+                                           SimpMessageHeaderAccessor messageHeaderAccessor) {
+        User talker = getSessionUser(messageHeaderAccessor.getSessionAttributes());
+        return new InitialChatInfoResponseDto(
+                chatMessageService.getList(initialChatInfoRequestDto.getRoomId()),
+                talker == null ? null : talker.toLimitInfoUser()
+        );
     }
 
     @MessageMapping("chat")
     @SendTo("/topic/message")
-    public String chat(String message, SimpMessageHeaderAccessor messageHeaderAccessor) {
-        User talker = messageHeaderAccessor.getSessionAttributes().get(SESSION).get(USER_SESSION_KEY); 
+    public ChatMessageResponseDto chat(ChatMessageRequestDto chatMessageRequestDto,
+                                       SimpMessageHeaderAccessor messageHeaderAccessor) {
+        User talker = getSessionUser(messageHeaderAccessor.getSessionAttributes());
         if(talker == null) throw new UnAuthenticationException("로그인한 사용자만 채팅에 참여할 수 있습니다.");
-        return message;
+
+        return chatMessageService.create(
+                chatMessageRequestDto,
+                talker.toLimitInfoUser()
+        );
     }
 
     @MessageMapping("bye")
     @SendTo("/topic/bye")
-    public User bye(String message) {
-        User talker = messageHeaderAccessor.getSessionAttributes().get(SESSION).get(USER_SESSION_KEY);
-        return talker;
+    public ChatMessageRequestDto bye(ChatMessageRequestDto message) {
+        return message;
+    }
+
+    private User getSessionUser(Map<String, Object> sessionAttributes) {
+        if(sessionAttributes == null || sessionAttributes.get(SESSION) == null) return null;
+        return getUserFromSession((HttpSession) sessionAttributes.get(SESSION));
     }
 }
 ```
