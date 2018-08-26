@@ -2,8 +2,8 @@
 
 ## 백엔드
 1. Gradle 추가
-```
+```java
 compile('org.springframework.boot:spring-boot-starter-websocket')
 compile("org.webjars:sockjs-client:1.1.2")
 compile("org.webjars:stomp-websocket:2.3.3")
-```java
+```
