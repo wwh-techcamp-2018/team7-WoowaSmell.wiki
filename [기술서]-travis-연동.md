@@ -167,7 +167,7 @@ JAR_NAME=$(ls $REPOSITORY/jar/ |grep 'bazzangee' | tail -n 1)
 
 echo "> JAR Name: $JAR_NAME"
 
-nohup java -jar -Dspring.profiles.active=dev $REPOSITORY/jar/$JAR_NAME &\
+nohup java -jar -Dspring.profiles.active=dev $REPOSITORY/jar/$JAR_NAME &
 ```
 -Dspring.profiles.active를 통하여 어떤 spring.profile로 실행할지 설정할 수 있다.
 
