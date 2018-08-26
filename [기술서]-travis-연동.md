@@ -70,8 +70,8 @@ AWS IAM에서 사용자를 추가한다.
 
 **IAM Role 추가
 AWS IAM에서 Role을 생성한다.
-* EC2 - AmazonEC2RoleforAWSCodeDeploy
-* CodeDeploy - AWSCodeDeployRole
+- EC2 - AmazonEC2RoleforAWSCodeDeploy
+- CodeDeploy - AWSCodeDeployRole
 
 ### EC2에 Code Deploy Role 추가
 - EC2 인스턴스 설정 - IAM 역할 연결/바꾸기 - EC2CodeDeployRole 선택
@@ -106,7 +106,7 @@ sudo service codedeploy-agent start
 ```
 ### travis 환경변수 설정
 http://travis-ci.org/에 들어가서 해당 repository의 setting에 들어가서 환경변수를 추가할 수 있다.
-AWS_ACCESS_KEY, AWS_SECRET_KEY
+- AWS_ACCESS_KEY, AWS_SECRET_KEY
 
 ### AWS CodeDeploy 애플리케이션 생성
 애플리케이션 생성
